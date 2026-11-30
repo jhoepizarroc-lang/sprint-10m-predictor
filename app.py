@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import joblib
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
 import shap
 import streamlit as st
 
@@ -40,7 +40,6 @@ st.markdown(
             color: #cbd5e1 !important;
         }
 
-        /* Inputs limpios */
         div[data-baseweb="input"] > div,
         div[data-baseweb="select"] > div {
             background-color: #161b22 !important;
@@ -54,7 +53,6 @@ st.markdown(
             font-weight: 500 !important;
         }
 
-        /* Encabezado simple y directo */
         .app-header {
             border-bottom: 1px solid #21262d;
             padding-bottom: 0.9rem;
@@ -78,7 +76,6 @@ st.markdown(
             margin: 0;
         }
 
-        /* Contenedores */
         .panel-box {
             background-color: #161b22;
             border: 1px solid #30363d;
@@ -94,7 +91,6 @@ st.markdown(
             margin-bottom: 0.5rem;
         }
 
-        /* Resultado numérico principal */
         .time-display {
             font-size: 2.75rem;
             font-weight: 700;
@@ -114,7 +110,6 @@ st.markdown(
             font-weight: 500;
         }
 
-        /* Fila de 3 métricas compactas */
         .mini-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -134,7 +129,6 @@ st.markdown(
             margin-top: 0.1rem;
         }
 
-        /* Resumen corto */
         .summary-line {
             font-size: 0.84rem;
             color: #cbd5e1 !important;
@@ -147,7 +141,6 @@ st.markdown(
             color: #f8fafc !important;
         }
 
-        /* Pestañas */
         .stTabs [data-baseweb="tab-list"] {
             background-color: #161b22;
             padding: 0.3rem;
@@ -172,7 +165,6 @@ st.markdown(
             font-weight: 600 !important;
         }
 
-        /* Botón principal en azul */
         div.stButton > button[kind="primary"] {
             background-color: #1f6feb !important;
             border: 1px solid #388bfd !important;
@@ -197,13 +189,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
-plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Inter", "DejaVu Sans", "Arial"],
-    "font.size": 9,
-    "axes.unicode_minus": False,
-})
 
 ETIQ = {
     "Edad (años)": "Edad",
@@ -465,46 +450,63 @@ with col_der:
 
     st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
+    # Gráfico interactivo real con Plotly (vectorial HTML/SVG)
     orden = np.argsort(np.abs(sv))
     sv_ord = sv[orden]
     etq_ord = [nombres_var[i] for i in orden]
+    valores_reales = [df_caso.iloc[0, idx[i]] for i in orden]
     colores = ["#da3633" if v > 0 else "#388bfd" for v in sv_ord]
+    efectos = ["Aumenta el tiempo (frena)" if v > 0 else "Reduce el tiempo (impulsa)" for v in sv_ord]
 
-    fig, ax = plt.subplots(figsize=(6.4, 4.1), dpi=160)
-    fig.patch.set_facecolor("#161b22")
-    ax.set_facecolor("#0d1117")
+    margen = max(np.abs(sv_ord).max() * 0.30, 0.006)
 
-    bars = ax.barh(etq_ord, sv_ord, color=colores, height=0.6, zorder=3)
-    ax.axvline(0, color="#484f58", linewidth=1.0, zorder=4)
-    ax.grid(axis="x", linestyle="--", alpha=0.3, color="#30363d", zorder=0)
-
-    margen = max(np.abs(sv_ord).max() * 0.25, 0.006)
-    ax.set_xlim(sv_ord.min() - margen, sv_ord.max() + margen)
-
-    for bar, val in zip(bars, sv_ord):
-        offset = margen * 0.10 if val >= 0 else -margen * 0.10
-        ha = "left" if val >= 0 else "right"
-        ax.text(
-            val + offset,
-            bar.get_y() + bar.get_height() / 2,
-            f"{val:+.4f} s",
-            va="center",
-            ha=ha,
-            fontsize=7.8,
-            color="#f1f5f9",
+    fig = go.Figure(
+        go.Bar(
+            x=sv_ord,
+            y=etq_ord,
+            orientation="h",
+            marker=dict(color=colores, line=dict(width=0)),
+            text=[f"{v:+.4f} s" for v in sv_ord],
+            textposition="outside",
+            textfont=dict(color="#f1f5f9", size=11, family="Inter"),
+            customdata=np.column_stack([valores_reales, efectos]),
+            hovertemplate=(
+                "<b>%{y}</b><br>"
+                "Valor medido: %{customdata[0]:.2f}<br>"
+                "Impacto en sprint: <b>%{x:+.4f} s</b><br>"
+                "%{customdata[1]}<extra></extra>"
+            ),
         )
-
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#30363d")
-    ax.spines["bottom"].set_color("#30363d")
-    ax.tick_params(axis="both", colors="#cbd5e1", labelsize=8.3)
-    ax.set_xlabel(
-        "Efecto en el tiempo (s)  |  ← Reduce tiempo (Azul)  ·  Aumenta tiempo (Rojo) →",
-        fontsize=8.3,
-        color="#8b949e",
-        labelpad=7,
     )
-    plt.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
+
+    fig.add_vline(x=0, line_width=1.2, line_color="#484f58")
+
+    fig.update_layout(
+        height=390,
+        margin=dict(l=10, r=20, t=12, b=38),
+        paper_bgcolor="#161b22",
+        plot_bgcolor="#0d1117",
+        font=dict(family="Inter, sans-serif", color="#cbd5e1", size=11.5),
+        xaxis=dict(
+            range=[sv_ord.min() - margen, sv_ord.max() + margen],
+            title=dict(
+                text="Efecto en el tiempo (s)  |  ← Reduce tiempo (Azul)  ·  Aumenta tiempo (Rojo) →",
+                font=dict(size=11, color="#8b949e"),
+            ),
+            gridcolor="#21262d",
+            zeroline=False,
+            tickfont=dict(color="#cbd5e1", size=10.5),
+        ),
+        yaxis=dict(
+            gridcolor="rgba(0,0,0,0)",
+            tickfont=dict(color="#e2e8f0", size=11.5),
+        ),
+        showlegend=False,
+        hoverlabel=dict(
+            bgcolor="#161b22",
+            bordercolor="#30363d",
+            font=dict(color="#f8fafc", size=12, family="Inter"),
+        ),
+    )
+
+    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
