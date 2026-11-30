@@ -13,7 +13,7 @@ st.set_page_config(
 )
 
 # ------------------------------------------------------------------
-# Estilos: Minimalista, sobrio, oscuro mate, sin encabezados inflados
+# Estilos: Minimalista, sobrio, oscuro mate con acentos en azul
 # ------------------------------------------------------------------
 st.markdown(
     """
@@ -109,7 +109,7 @@ st.markdown(
         }
         .time-range {
             font-size: 0.82rem;
-            color: #2ea043 !important;
+            color: #58a6ff !important;
             margin-top: 0.35rem;
             font-weight: 500;
         }
@@ -164,18 +164,18 @@ st.markdown(
             background-color: transparent !important;
         }
         .stTabs [aria-selected="true"] {
-            background-color: #21262d !important;
-            color: #f8fafc !important;
+            background-color: #1f6feb !important;
+            color: #ffffff !important;
         }
         .stTabs [aria-selected="true"] p {
-            color: #f8fafc !important;
+            color: #ffffff !important;
             font-weight: 600 !important;
         }
 
-        /* Botón principal */
+        /* Botón principal en azul */
         div.stButton > button[kind="primary"] {
-            background-color: #238636 !important;
-            border: 1px solid #2ea043 !important;
+            background-color: #1f6feb !important;
+            border: 1px solid #388bfd !important;
             color: #ffffff !important;
             font-weight: 600 !important;
             font-size: 0.9rem !important;
@@ -183,7 +183,7 @@ st.markdown(
             border-radius: 6px !important;
         }
         div.stButton > button[kind="primary"]:hover {
-            background-color: #2ea043 !important;
+            background-color: #388bfd !important;
         }
         div.stButton > button[kind="primary"] p {
             color: #ffffff !important;
@@ -468,7 +468,7 @@ with col_der:
     orden = np.argsort(np.abs(sv))
     sv_ord = sv[orden]
     etq_ord = [nombres_var[i] for i in orden]
-    colores = ["#da3633" if v > 0 else "#2ea043" for v in sv_ord]
+    colores = ["#da3633" if v > 0 else "#388bfd" for v in sv_ord]
 
     fig, ax = plt.subplots(figsize=(6.4, 4.1), dpi=160)
     fig.patch.set_facecolor("#161b22")
@@ -500,7 +500,7 @@ with col_der:
     ax.spines["bottom"].set_color("#30363d")
     ax.tick_params(axis="both", colors="#cbd5e1", labelsize=8.3)
     ax.set_xlabel(
-        "Efecto en el tiempo (s)  |  ← Reduce tiempo (Verde)  ·  Aumenta tiempo (Rojo) →",
+        "Efecto en el tiempo (s)  |  ← Reduce tiempo (Azul)  ·  Aumenta tiempo (Rojo) →",
         fontsize=8.3,
         color="#8b949e",
         labelpad=7,
