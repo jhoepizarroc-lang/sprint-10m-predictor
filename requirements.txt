@@ -1,8 +1,8 @@
 streamlit
+scikit-learn
+xgboost
+shap
+joblib
 pandas
 numpy
-matplotlib
-joblib
-scikit-learn==1.6.1
-xgboost>=2.0.0
-shap>=0.45.0
+plotly
