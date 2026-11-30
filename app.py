@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ------------------------------------------------------------------
-# Estilos visuales tipo SaaS clínico-deportivo (paleta oscura + jade/pizarra)
+# Estilos visuales: Paleta oscura mate de alto contraste (Dark Slate + Verde Jade)
 # ------------------------------------------------------------------
 st.markdown(
     """
@@ -25,11 +25,13 @@ st.markdown(
 
         html, body, [class*="css"] {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #0f172a;
+            color: #f8fafc !important;
         }
 
-        .stApp {
-            background-color: #f8fafc;
+        /* Fondo principal oscuro mate */
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+            background-color: #0b1120 !important;
+            color: #f8fafc !important;
         }
 
         .block-container {
@@ -38,28 +40,46 @@ st.markdown(
             max-width: 1320px;
         }
 
+        /* Etiquetas de inputs y textos nativos de Streamlit con máxima legibilidad */
+        label, .stNumberInput label, .stSelectbox label, p, span, li {
+            color: #e2e8f0 !important;
+        }
+
+        /* Inputs numéricos y selectboxes en modo oscuro limpio */
+        div[data-baseweb="input"] > div,
+        div[data-baseweb="select"] > div {
+            background-color: #162032 !important;
+            border: 1px solid #2d3d57 !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+        }
+        input {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-weight: 600 !important;
+        }
+
         /* Barra superior de navegación / marca */
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
+            background-color: #111827;
+            border: 1px solid #1f2937;
             border-radius: 12px;
             padding: 0.9rem 1.5rem;
             margin-bottom: 1.25rem;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
         }
         .brand-mark {
-            width: 34px;
-            height: 34px;
-            background-color: #0f172a;
-            color: #34d399;
+            width: 36px;
+            height: 36px;
+            background-color: #0d9488;
+            color: #ffffff !important;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -70,20 +90,20 @@ st.markdown(
         }
         .brand-name {
             font-weight: 800;
-            font-size: 1.1rem;
-            color: #0f172a;
+            font-size: 1.12rem;
+            color: #ffffff !important;
             letter-spacing: -0.02em;
         }
         .brand-sub {
-            font-size: 0.78rem;
-            color: #64748b;
+            font-size: 0.8rem;
+            color: #94a3b8 !important;
             font-weight: 500;
         }
         .status-pill {
-            background-color: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-            padding: 0.3rem 0.8rem;
+            background-color: #064e3b;
+            color: #6ee7b7 !important;
+            border: 1px solid #059669;
+            padding: 0.35rem 0.9rem;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 600;
@@ -91,20 +111,20 @@ st.markdown(
 
         /* Banner principal */
         .hero-panel {
-            background: linear-gradient(125deg, #0f172a 0%, #1e293b 65%, #0f3d3e 100%);
-            border-radius: 14px;
-            padding: 2rem 2.25rem;
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-left: 5px solid #14b8a6;
+            border-radius: 12px;
+            padding: 1.85rem 2.2rem;
             margin-bottom: 1.75rem;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
         .hero-kicker {
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #34d399;
-            margin-bottom: 0.5rem;
+            color: #2dd4bf !important;
+            margin-bottom: 0.45rem;
         }
         .hero-heading {
             font-size: 1.85rem;
@@ -112,11 +132,12 @@ st.markdown(
             letter-spacing: -0.025em;
             margin: 0 0 0.5rem 0;
             line-height: 1.2;
+            color: #ffffff !important;
         }
         .hero-desc {
             font-size: 0.96rem;
-            color: #cbd5e1;
-            max-width: 820px;
+            color: #cbd5e1 !important;
+            max-width: 840px;
             line-height: 1.55;
             margin: 0;
         }
@@ -128,12 +149,12 @@ st.markdown(
         .section-title {
             font-size: 1.15rem;
             font-weight: 700;
-            color: #0f172a;
+            color: #ffffff !important;
             margin: 0;
         }
         .section-caption {
-            font-size: 0.85rem;
-            color: #64748b;
+            font-size: 0.86rem;
+            color: #94a3b8 !important;
             margin-top: 0.15rem;
         }
 
@@ -142,151 +163,163 @@ st.markdown(
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
-            margin: 1.1rem 0 1.35rem 0;
+            margin: 1.15rem 0 1.4rem 0;
         }
         .live-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
+            background-color: #111827;
+            border: 1px solid #1f2937;
             border-radius: 10px;
-            padding: 0.95rem 1.15rem;
+            padding: 1rem 1.2rem;
         }
         .live-card-title {
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.74rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #64748b;
+            letter-spacing: 0.05em;
+            color: #94a3b8 !important;
         }
         .live-card-num {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-top: 0.2rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff !important;
+            margin-top: 0.25rem;
         }
         .live-card-note {
-            font-size: 0.78rem;
-            color: #0f766e;
+            font-size: 0.8rem;
+            color: #2dd4bf !important;
             margin-top: 0.15rem;
             font-weight: 500;
         }
 
         /* Tarjeta principal de diagnóstico */
         .result-card {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-top: 5px solid #0f766e;
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-top: 5px solid #14b8a6;
             border-radius: 12px;
-            padding: 1.6rem;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            padding: 1.65rem;
         }
         .result-tag {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #0f766e;
+            color: #2dd4bf !important;
             margin-bottom: 0.4rem;
         }
         .result-big {
-            font-size: 3rem;
+            font-size: 3.1rem;
             font-weight: 800;
-            color: #0f172a;
+            color: #ffffff !important;
             letter-spacing: -0.03em;
             line-height: 1.05;
         }
         .result-big span {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #64748b;
+            color: #94a3b8 !important;
         }
         .result-range {
             display: inline-block;
-            margin-top: 0.65rem;
-            background-color: #f1f5f9;
-            color: #334155;
+            margin-top: 0.7rem;
+            background-color: #1e293b;
+            color: #e2e8f0 !important;
+            border: 1px solid #334155;
             font-size: 0.82rem;
             font-weight: 600;
-            padding: 0.35rem 0.75rem;
+            padding: 0.35rem 0.8rem;
             border-radius: 6px;
         }
         .result-divider {
-            border-top: 1px solid #e2e8f0;
-            margin: 1.15rem 0;
+            border-top: 1px solid #1f2937;
+            margin: 1.2rem 0;
         }
         .result-row {
             display: flex;
             justify-content: space-between;
-            font-size: 0.88rem;
-            margin-bottom: 0.55rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
         }
         .result-row-label {
-            color: #64748b;
+            color: #94a3b8 !important;
         }
         .result-row-val {
             font-weight: 700;
-            color: #0f172a;
+            color: #ffffff !important;
         }
 
         /* Tarjeta resumen interpretativo */
         .insight-box {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
+            background-color: #111827;
+            border: 1px solid #1f2937;
             border-radius: 12px;
             padding: 1.25rem 1.4rem;
             margin-top: 1rem;
         }
         .insight-title {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
+            color: #ffffff !important;
+            margin-bottom: 0.55rem;
         }
         .insight-list {
             margin: 0;
             padding-left: 1.15rem;
-            font-size: 0.86rem;
-            color: #334155;
-            line-height: 1.6;
+            font-size: 0.88rem;
+            color: #cbd5e1 !important;
+            line-height: 1.65;
+        }
+        .insight-list strong {
+            color: #ffffff !important;
         }
 
         /* Pestañas y botones */
         .stTabs [data-baseweb="tab-list"] {
-            background-color: #ffffff;
-            padding: 0.35rem;
+            background-color: #111827;
+            padding: 0.4rem;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            gap: 0.35rem;
+            border: 1px solid #1f2937;
+            gap: 0.4rem;
         }
         .stTabs [data-baseweb="tab"] {
             border-radius: 7px;
-            padding: 0.55rem 1rem;
+            padding: 0.6rem 1.05rem;
             font-weight: 600;
             font-size: 0.88rem;
-            color: #475569;
+            color: #94a3b8 !important;
+            background-color: transparent !important;
         }
         .stTabs [aria-selected="true"] {
-            background-color: #0f172a !important;
+            background-color: #0d9488 !important;
+            color: #ffffff !important;
+        }
+        .stTabs [aria-selected="true"] p {
             color: #ffffff !important;
         }
 
         div.stButton > button[kind="primary"] {
-            background-color: #0f766e;
-            border: none;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(15, 118, 110, 0.25);
+            background-color: #0d9488 !important;
+            border: 1px solid #14b8a6 !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 0.96rem !important;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 10px !important;
         }
         div.stButton > button[kind="primary"]:hover {
-            background-color: #115e59;
+            background-color: #0f766e !important;
+        }
+        div.stButton > button[kind="primary"] p {
+            color: #ffffff !important;
         }
 
-        /* Barra lateral limpia */
+        /* Barra lateral oscura coherente */
         section[data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
+            background-color: #0f172a !important;
+            border-right: 1px solid #1e293b !important;
+        }
+        section[data-testid="stSidebar"] h3 {
+            color: #ffffff !important;
         }
     </style>
     """,
@@ -346,7 +379,7 @@ fondo_shap = artefactos["fondo_shap"]
 # ------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### Casos de Referencia")
-    st.caption("Cargue un perfil tipo para explorar el funcionamiento de la evaluación sin digitar datos.")
+    st.caption("Cargue un perfil tipo para explorar el funcionamiento sin digitar datos.")
     perfil = st.selectbox(
         "Seleccionar perfil del deportista",
         [
@@ -369,14 +402,13 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.markdown("### Respaldo Científico y Privacidad")
+    st.markdown("### Respaldo y Privacidad")
     st.caption(
         "Calibrado bajo estándar antropométrico **ISAK** con validación cruzada anidada "
         "(precisión típica **±0.065 s**). Los datos ingresados se procesan en tiempo real y "
         "**nunca se guardan ni comparten**."
     )
 
-# Presets realistas para demostración
 if perfil == "Velocista / Potencia explosiva alta":
     defaults = dict(
         edad=23, peso=72.0, estatura=178.0, envergadura=183.0, salto=58.0, exp=6.0, frec=5,
@@ -426,7 +458,7 @@ st.markdown(
 )
 
 # ------------------------------------------------------------------
-# Cabecera Hero orientada al especialista y deportista
+# Cabecera Hero
 # ------------------------------------------------------------------
 st.markdown(
     """
@@ -620,7 +652,6 @@ if evaluar:
         sv = explainer.shap_values(df_caso.iloc[:, idx].values, silent=True)[0]
         nombres_clinicos = [ETIQ_CLINICA.get(columnas[i], columnas[i]) for i in idx]
 
-        # Identificar principales impulsores y frenos para resumen en lenguaje natural
         idx_mejor = int(np.argmin(sv))
         idx_peor = int(np.argmax(sv))
         factor_favor = nombres_clinicos[idx_mejor]
@@ -677,17 +708,17 @@ if evaluar:
         orden = np.argsort(np.abs(sv))
         sv_ord = sv[orden]
         etq_ord = [nombres_clinicos[i] for i in orden]
-        colores = ["#dc2626" if v > 0 else "#0f766e" for v in sv_ord]
+        colores = ["#ef4444" if v > 0 else "#14b8a6" for v in sv_ord]
 
         fig, ax = plt.subplots(figsize=(7.8, 4.7), dpi=160)
-        fig.patch.set_facecolor("white")
-        ax.set_facecolor("#f8fafc")
+        fig.patch.set_facecolor("#111827")
+        ax.set_facecolor("#162032")
 
         bars = ax.barh(etq_ord, sv_ord, color=colores, height=0.62, zorder=3)
-        ax.axvline(0, color="#334155", linewidth=1.1, zorder=4)
-        ax.grid(axis="x", linestyle="--", alpha=0.55, color="#cbd5e1", zorder=0)
+        ax.axvline(0, color="#64748b", linewidth=1.1, zorder=4)
+        ax.grid(axis="x", linestyle="--", alpha=0.35, color="#334155", zorder=0)
 
-        margen = max(np.abs(sv_ord).max() * 0.22, 0.006)
+        margen = max(np.abs(sv_ord).max() * 0.24, 0.006)
         ax.set_xlim(sv_ord.min() - margen, sv_ord.max() + margen)
 
         for bar, val in zip(bars, sv_ord):
@@ -700,26 +731,26 @@ if evaluar:
                 va="center",
                 ha=ha,
                 fontsize=8.2,
-                color="#0f172a",
+                color="#f8fafc",
                 fontweight="semibold",
             )
 
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-        ax.spines["left"].set_color("#cbd5e1")
-        ax.spines["bottom"].set_color("#cbd5e1")
-        ax.tick_params(axis="both", colors="#1e293b", labelsize=8.8)
+        ax.spines["left"].set_color("#334155")
+        ax.spines["bottom"].set_color("#334155")
+        ax.tick_params(axis="both", colors="#e2e8f0", labelsize=8.8)
         ax.set_xlabel(
             "Impacto en el tiempo de sprint (segundos)   |   ← Acelera (Verde)   ·   Frena (Rojo) →",
             fontsize=9,
-            color="#334155",
+            color="#cbd5e1",
             labelpad=9,
         )
         ax.set_title(
             "Impacto Individual de Cada Medida en el Resultado",
             fontsize=11,
             fontweight="bold",
-            color="#0f172a",
+            color="#ffffff",
             loc="left",
             pad=12,
         )
