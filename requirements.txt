@@ -1,1 +1,8 @@
-streamlitpandasnumpymatplotlibjoblibscikit-learn==1.6.1xgboost==3.4.1shap==0.54.1
+streamlit
+pandas
+numpy
+matplotlib
+joblib
+scikit-learn>=1.5.0
+xgboost>=2.0.0
+shap>=0.45.0
