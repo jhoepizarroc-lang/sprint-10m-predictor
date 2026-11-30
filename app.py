@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import joblib
 import numpy as np
 import pandas as pd
@@ -12,9 +11,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# ------------------------------------------------------------------
-# Estilos: Minimalista, sobrio, oscuro mate con acentos en azul
-# ------------------------------------------------------------------
 st.markdown(
     """
     <style>
@@ -231,9 +227,7 @@ modelo = artefactos["modelo"]
 columnas = artefactos["columnas"]
 fondo_shap = artefactos["fondo_shap"]
 
-# ------------------------------------------------------------------
-# Barra lateral discreta para cargar casos de prueba
-# ------------------------------------------------------------------
+
 with st.sidebar:
     st.markdown("#### Perfiles de prueba")
     perfil = st.selectbox(
@@ -276,9 +270,6 @@ else:
         grasa=11.5, endo=2.5, meso=4.8, ecto=2.6,
     )
 
-# ------------------------------------------------------------------
-# Encabezado sobrio y directo
-# ------------------------------------------------------------------
 st.markdown(
     """
     <div class="app-header">
@@ -289,9 +280,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ------------------------------------------------------------------
-# Layout dividido en dos columnas: Izquierda = Entrada | Derecha = Resultados
-# ------------------------------------------------------------------
 col_izq, col_der = st.columns([1.15, 1.0], gap="large")
 
 with col_izq:
@@ -359,9 +347,6 @@ with col_izq:
 
     st.button("Calcular tiempo en 10 m", type="primary", use_container_width=True)
 
-# ------------------------------------------------------------------
-# Cálculo automático en la columna derecha (sin tener que bajar)
-# ------------------------------------------------------------------
 col_exp = "Anios_Experiencia" if "Anios_Experiencia" in columnas else "Años_Experiencia"
 
 datos = {
@@ -450,7 +435,6 @@ with col_der:
 
     st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
-    # Gráfico interactivo real con Plotly (vectorial HTML/SVG)
     orden = np.argsort(np.abs(sv))
     sv_ord = sv[orden]
     etq_ord = [nombres_var[i] for i in orden]
